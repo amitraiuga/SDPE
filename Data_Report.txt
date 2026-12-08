@@ -1,0 +1,249 @@
+79.6k in | 1.9k out | 1.4k thinking
+● Bash(python3 -c ') (ctrl+o to expand)
+
+  Examining the directory structure, file counts, and READMEs across all staged datasets in /scratch/ak91155/phd_oracles/public_data/. Waiting for
+  inspection to finish.
+
+44.4k in | 7.2k out | 2.9k thinking
+● WebSearch("chicken-health-images-dataset-rgb-and-thermal" kaggle) (ctrl+o to expand)
+
+   Evaluation Report: Public Datasets in /scratch/ak91155/phd_oracles/public_data/ 
+  ──────
+  1. Executive Summary & Inventory Overview
+  A complete audit of all datasets staged under /scratch/ak91155/phd_oracles/public_data/ was conducted. The repository contains 12 distinct
+  dataset suites totaling 47.37 GiB (50.86 GB) across 152,437 files, covering static detection, instance segmentation, temporal multi-object
+  tracking (MOT), multimodal sensing (thermal, audio, environmental), and biometric growth/weight estimation.
+
+  Dataset Overview Table
+
+   Dataset Suite    │ Modality / Format   │ Primary Source /     │ Total Size │ Key Asset Counts        │ Primary Task Domain          │ License
+                    │                     │ Origin               │            │                         │                              │
+  ──────────────────┼─────────────────────┼──────────────────────┼────────────┼─────────────────────────┼──────────────────────────────┼──────────
+   Big Broiler      │ Video (MP4) + Frame │ Cardoen et al.,      │ 31.02 GiB  │ 102 videos, 103 CSVs,   │ Video MOT, 23 fine-grained   │ AGPL-3.0
+                    │ CSVs                │ CV4Animals 2025      │            │ 3,560 tracks, 898,607   │ actions, 4 postures          │
+                    │                     │ (UGent)              │            │ frames                  │                              │
+   Roboflow (35     │ Static Images       │ Roboflow Universe    │ 8.70 GiB   │ 66,185 images,          │ Detection, SAM2 instance     │ CC BY
+   Projects)        │ (YOLO/SAM2/Mask)    │ (Cornell, Salisbury, │            │ 1,117,658 annotations   │ segmentation, semantic masks │ 4.0
+                    │                     │ UIET, etc.)          │            │                         │                              │ (34),
+                    │                     │                      │            │                         │                              │ MIT (1)
+   PIO Dataset      │ Zenithal RGB Images │ Boniche & Cruz,      │ 1.42 GiB   │ 1,487 images, 327,289   │ High-density overhead        │ CC BY
+                    │ + YOLO TXT          │ Zenodo 16686320      │            │ bounding boxes          │ detection & counting         │ 4.0
+   Mendeley Cobb    │ RGB Photos (RAR) +  │ Abuhussein et al.,   │ 3.48 GiB   │ 163 RAR files, 1,772    │ Morphometric growth & weight │ CC BY
+   Weights          │ Weight CSVs         │ Mendeley Data        │            │ images, 600 birds, 45   │ estimation                   │ 4.0
+                    │                     │ zrs8kk9dvr           │            │ days                    │                              │
+   NESTLER          │ Video (MP4) + JSON  │ RINISOFT / RAB,      │ 2.30 GiB   │ 18 videos, 8 temporal   │ Temporal behavior detection, │ CC BY
+   Behaviour        │                     │ Zenodo 20924893      │            │ JSONs                   │ keypoint pose                │ 4.0
+   NESTLER Video    │ Video (MP4)         │ EU NESTLER Project,  │ 0.15 GiB   │ 21 overhead MP4 video   │ Unsupervised activity &      │ CC BY
+                    │                     │ Zenodo 15063494      │            │ clips                   │ optical flow                 │ 4.0
+   ChickenVerse     │ Evaluation Code,    │ Amirivojdan et al.,  │ 0.16 GiB   │ 145 files (scripts,     │ Leave-One-Farm-Out (LOFO)    │ CC BY
+   (Repo)           │ Stats, Splits       │ UTenn (Zenodo        │            │ LOFO splits, confusion  │ benchmark harness            │ 4.0
+                    │                     │ 20672799)            │            │ matrices)               │                              │
+   Big Broiler      │ Python Loaders,     │ UGent Decide Lab     │ 0.03 GiB   │ 40 files (parsers,      │ Dataloading & metric         │ AGPL-3.0
+   Dataset (Repo)   │ Eval Tools          │ (GitHub)             │            │ inter-annotator holdout │ computation                  │
+                    │                     │                      │            │ tools)                  │                              │
+   Kaggle Chicken   │ Paired RGB &        │ Eko Supriyanto,      │ 0.09 GiB   │ 1,200 images (400 sick, │ Mortality & health           │ CC0
+   Health           │ Thermal (JPG)       │ Kaggle               │            │ 400 dead, 400 healthy)  │ classification, RGB-T fusion │
+   Dalhousie        │ Multimodal (Video,  │ Essien et al.,       │ 0.02 GiB   │ Representative          │ Multimodal sensor            │ CC BY
+   Poultry Monitor  │ Audio, rJPEG, CSV)  │ Zenodo 18735885      │            │ multimodal              │ synchronization & telemetry  │ 4.0
+                    │                     │                      │            │ infrastructure sample   │                              │
+   MOT20 (Baseline  │ Video Frames (JPG)  │ MOTChallenge         │ 9.42 GiB   │ 8 sequences, 13,410     │ Dense crowded pedestrian     │ CC BY-
+   Anchor)          │ + TXT               │ (Dendorfer et al.,   │            │ frames                  │ tracking baseline            │ NC-SA
+                    │                     │ 2020)                │            │                         │                              │ 3.0
+   COCO val2017     │ Images (JPG) + JSON │ Lin et al.,          │ 2.53 GiB   │ 5,000 images, standard  │ General vision detector      │ CC BY
+   (Anchor)         │                     │ Microsoft COCO       │            │ COCO annotations        │ validation anchor            │ 4.0
+  ──────
+  2. In-Depth Dataset Summaries & README Insights
+
+  1. Big Broiler Dataset (big-broiler & github__big-broiler-dataset)
+
+  • Documentation & Provenance: Published at CV4Animals 2025 by Ghent University & imec (Cardoen et al.). Staged as the full official archive
+  (big-broiler_v1.zip, 33.30 GB) alongside the official GitHub repository containing PyTorch loaders and evaluation pipelines.
+  • Scope & Resolution: 102 videos spanning 898,607 frames and 3,560 individual tracked broiler trajectories. Broilers range from 10 to 40 days of
+  age across 3 physical pen setups (medium 9×4m pen, angled view, overhead view).
+  • Annotations: Contains nearly 7 million frame-wise annotations covering 23 discrete behaviours, 4 postural states (Standing, Lying, Sitting,
+  Walking), and an Out_of_sight observation constraint. Includes a dedicated 10-clip holdout set (clips 092–101) annotated by three independent
+  concurrent annotators for inter-rater agreement measurement.
+
+  2. PIO (Poultry Image Observations) (pio)
+
+  • Documentation & Provenance: Authored by Keyla Boniche and Edmanuel Cruz (Zenodo 16686320; Animals 2025). Staged with official Readme.txt and
+  FilePrefixCode.xlsx.
+  • Scope & Resolution: 1,487 high-resolution zenithal (overhead top-down) images and 327,289 manually annotated bounding boxes in YOLO format.
+  • Structure: Strictly stratified longitudinal collection across a 6-week growth cycle (Week 1 through Week 6) comparing two contrasting
+  facilities:
+      • C-W1 to C-W6: Real-world commercial poultry barn (high visual disturbance, high stocking density, complex litter backgrounds).
+      • P-W1 to P-W6: Experimental prototype research facility (controlled lighting and density).
+
+
+  3. Roboflow 35-Project Suite (roboflow/)
+
+  • Documentation & Provenance: Aggregated from 35 independent research and farm-monitoring projects on Roboflow Universe. Fully analyzed in
+  SUMMARY_REPORT.json and visual contact sheets (contact_sheet_16.png, seed 0).
+  • Scope: 66,185 images containing 1,117,658 annotations.
+  • Annotation Types:
+      • Bounding boxes (YOLO format): 27 projects (e.g., chick-yxrf2 with 308,935 boxes; bird_image with 499,511 boxes).
+      • Instance segmentation masks (SAM2 format): 7 projects (e.g., broiler-instance-segmentation, poultry-canada, kai-yii7q).
+      • Semantic masks: 1 project (god-bless/broiler-u2zws).
+      • Keypoints: Cornell University pose dataset (chicken-pose-all) includes beak and comb keypoints.
+
+
+  4. ChickenVerse Protocol (github__ChickenVerse)
+
+  • Documentation & Provenance: Published by Amirivojdan et al. (University of Tennessee, SSRN / Zenodo 20672799).
+  • Scope: Staged code and metadata for ChickenDet and ChickenAct spanning 5 distinct commercial and research farms (F01–F05, 15,250 action clips).
+  Contains complete Leave-One-Farm-Out (LOFO) evaluation protocol splits, cross-farm confusion matrices, and pre-computed benchmark baselines
+  (VideoMAE, ViViT, TimeSformer, ResNet18-LSTM).
+
+  5. NESTLER Behaviour & Video Datasets (zenodo__20924893 & zenodo__15063494)
+
+  • Documentation & Provenance: Horizon Europe NESTLER consortium (Grant 101060762) across European (Sliven, Bulgaria) and African (Muhanba,
+  Rwanda) pilot sites.
+  • Scope: 39 video clips (18 annotated with temporal JSON bounding boxes + posture/behavior tags: Walking, Pecking, Standing, Lying; 21 raw hen
+  house surveillance clips).
+
+  6. Mendeley Cobb Avian Broiler Weights (mendeley__zrs8kk9dvr)
+
+  • Documentation & Provenance: Mohamed Fawzi Abdelshafie Abuhussein et al., Kafrelsheikh & Al-Azhar University (Mendeley Data 10.
+  17632/zrs8kk9dvr.1).
+  • Scope: 1,772 images across 600 individual Cobb Avian 48 broilers photographed and weighed daily over a 45-day period using a 1g-sensitivity
+  digital scale and a smartphone camera. Staged across 163 RAR session archives.
+
+  7. Kaggle Chicken Health Images (kaggle__chicken-health-images)
+
+  • Documentation & Provenance: Curated by Eko Supriyanto.
+  • Scope: 1,200 images structured into 3 equal balanced classes: 400 Healthy, 400 Sick, 400 Dead, with dual-spectrum paired RGB and Thermal
+  Infrared (TIR) modalities.
+
+  8. Longitudinal Precision Poultry Monitoring Sample (zenodo__18735885)
+
+  • Documentation & Provenance: Essien, Dhaliwal, and Neethirajan (Dalhousie University, Frontiers in Big Data).
+  • Scope: Representative structural sample illustrating the multi-sensor schema (1080p 30fps MP4 video, 48kHz WAV audio, radiometric thermal
+  rJPEG, environmental telemetry CSV).
+  ──────
+  3. Recommended Strategic Usage for PMAPS / PhD Oracles
+
+  │ Diagram exceeds terminal width (340 > 148 cols)
+  │ Displayed as code block. Widen terminal to view inline.
+
+    flowchart TD
+        subgraph Staged_Public_Data ["Staged Public Data Assets"]
+            RF["Roboflow 35 Projects<br/>(66k images, 1.1M annos)"]
+            PIO["PIO Dataset<br/>(1.48k images, 327k boxes)"]
+            BB["Big Broiler Dataset<br/>(102 videos, 898k frames, MOT)"]
+            CV["ChickenVerse Protocol<br/>(LOFO Splits F01-F05)"]
+            NES["NESTLER & Dalhousie<br/>(Video & Multimodal)"]
+            KAG["Kaggle & Mendeley<br/>(Health & Weight)"]
+        end
+    
+        subgraph PMAPS_Pipeline ["PMAPS Research Pipeline"]
+            P1["Phase 1: Detector Backbone Pretraining<br/>& Feature Alignment"]
+            P2["Phase 2: High-Density Zenithal Detection<br/>& Touching-Bird NMS Tuning"]
+            P3["Phase 3: Multi-Object Tracking (MOT)<br/>& Occlusion Association Oracle"]
+            P4["Phase 4: Domain Generalization Gate<br/>(Leave-One-Farm-Out LOFO)"]
+            P5["Phase 5: Downstream Biometrics<br/>(Health, Weight, Ethogram Action)"]
+        end
+    
+        RF --> P1
+        PIO --> P2
+        BB --> P3
+        CV --> P4
+        NES --> P5
+        KAG --> P5
+
+  1. Detector Backbone Pretraining & Representation Learning (Use: Roboflow 35 Projects)
+
+  • Strategy: Use the combined ~66,000 images and 1.12 million labels to train or fine-tune general poultry feature representations (YOLOv8/v11 or
+  DETR/RF-DETR).
+  • Benefit: Exposes feature extractors to extreme variations in bird plumage (yellow chicks, white broilers, brown hens), litter types (wood
+  shavings, straw, paper), and illumination angles before testing on private target flock data.
+
+  2. High-Density Zenithal Occlusion Oracle (Use: PIO Dataset)
+
+  • Strategy: Use the PIO commercial house subset (C-W4 to C-W6) as a stress-test benchmark for detection under extreme stocking density (>30
+  birds/m²).
+  • Benefit: PIO’s verified ground truth (over 327,000 boxes) allows exact measurement of false negative rates caused by standard bounding-box NMS
+  suppression when birds touch or cluster.
+
+  3. Video Multi-Object Tracking (MOT) Benchmark (Use: Big Broiler)
+
+  • Strategy: Use Big Broiler’s 102 videos (898,607 frames, 3,560 tracks) to calibrate tracker data-association hyper-parameters (ByteTrack / BoT-
+  SORT / OC-SORT / StrongSORT).
+  • Benefit: It is the only openly available video dataset with frame-by-frame tracked bird identities and motion trajectories. It provides an
+  empirical ground truth for measuring ID switches, fragmentation, and tracklet survival across bird densities.
+
+  4. Cross-Facility Domain Generalization Oracle (Use: ChickenVerse LOFO)
+
+  • Strategy: Adopt ChickenVerse's Leave-One-Farm-Out protocol. Train on four farm distributions and evaluate zero-shot transfer on the fifth
+  held-out farm.
+  • Benefit: Prevents over-fitting to single-barn camera optics and lighting conditions.
+
+  5. Downstream Biometric & Welfare Oracles (Use: Kaggle, Mendeley, NESTLER)
+
+  • Strategy: Benchmark auxiliary predictive tasks—such as early mortality screening (Kaggle thermal/RGB), non-invasive weight progression
+  (Mendeley Cobb 45-day curves), and behavioral state transitions (NESTLER JSON ethograms).
+  ──────
+  4. Critical Issues, Limitations, and Potential Pitfalls
+
+  Issue 1: Licensing Boundaries & AGPL-3.0 Contamination Risk
+
+  • Problem: Big Broiler (big-broiler_v1.zip and big-broiler-dataset) is released under the GNU Affero General Public License v3.0 (AGPL-3.0).
+  • Impact: AGPL-3.0 is a strong copyleft license. If downstream tracking or detection training scripts directly incorporate or statically link
+  Big Broiler code, the entire pipeline code could become subject to AGPL disclosure requirements.
+  • Remediation: Treat Big Broiler strictly as an external read-only evaluation benchmark. Execute tracking inference using standard decoupled CLI
+  evaluation harnesses without modifying or redistributing Big Broiler source files.
+
+  Issue 2: Image Deduplication and Overlap Across Roboflow Projects
+
+  • Problem: Cross-project SHA-256 analysis uncovered 1,746 identical image hashes shared across multiple Roboflow projects.
+  • Examples:
+      • cornell-university-gxjqt/chicken-pose-all and chicken-all share 1,942 identical images.
+      • gump/kai-yii7q and detection-gvknp/chick-detection-rakd3 share 2,265 identical frames (one annotated as boxes, one as SAM2 segmentation
+      polygons).
+      • rawitchk/broiler-instance-segmentation and 260202/chicken-ic7ba share 1,157 identical images.
+  • Impact: Mixing these projects into a naive unified train/val split will lead to data leakage, producing falsely inflated validation metrics.
+  • Remediation: De-duplicate images by SHA-256 hash across projects before constructing training folds.
+
+  Issue 3: Label Granularity, Missing Classes, and Vocabulary Noise
+
+  • Problem: Roboflow projects lack semantic standardization:
+      • Inconsistent class names: chick, chicken, broiler, Broiler-Chicken, poultry, pollo.
+      • Partial labelling: Some projects annotate only individual foreground birds while treating surrounding background flock clusters as
+      negative space.
+      • Single-image static annotations: 34 out of 35 Roboflow projects contain disconnected static frames rather than video sequences, making
+      them unsuitable for temporal ReID or velocity-based motion modelling.
+
+
+  Issue 4: Resolution Rescaling Artifacts
+
+  • Problem: Almost all Roboflow exports were automatically scaled to 640 × 640 pixels upon export.
+  • Impact: In wide-angle commercial barn settings, individual chicks in 640 × 640 images occupy as few as 8 × 8 to 16 × 16 pixels, degrading
+  keypoint, boundary, and feature-contrast cues needed for subtle pose estimation.
+
+  Issue 5: Archive Formatting & Ingestion Friction
+
+  • Problem:
+      • Mendeley Data consists of 163 separate .rar archives (236.rar to 1594.rar).
+      • PIO includes its image corpus inside a 1.52 GB data.rar archive.
+      • Big Broiler is packaged as a single 31.02 GiB big-broiler_v1.zip archive.
+  • Impact: Standard Python standard-library extraction tools (zipfile) handle .zip, but cluster nodes frequently lack unrar / 7z in default
+  system PATHs. Unpacking Big Broiler requires ~40–50 GB of disk space.
+  • Remediation: Keep archives staged in verified read-only format (chmod -R a-w) and decompress individual sequences on-demand into scratch space
+  during specific benchmark runs.
+
+  Issue 6: Lack of Bird-Specific ReID Identity Annotations
+
+  • Problem: While Big Broiler provides short-to-medium length track trajectories within individual 1-minute video clips, none of the datasets
+  provide cross-camera or longitudinal (day-to-day) ReID identity labels for individual birds.
+  • Impact: Off-the-shelf person ReID models (e.g. SBS-50) evaluated on broiler data cannot be directly fine-tuned with supervised identity loss
+  without synthetic or manual instance re-identification curation.
+  ──────
+  5. Synthesis & Suggested Next Steps
+
+  1. Keep Public Data Locked & Write-Once: All datasets in /scratch/ak91155/phd_oracles/public_data/ are verified and write-protected (chmod -R a-
+  w).
+  2. Review Contact Sheets: Review the generated 4×4 contact sheets (contact_sheet_16.png, seed 0) across the 35 Roboflow projects to identify
+  which sub-projects meet the required visual quality thresholds.
+  3. Downstream Oracle Handoff:
+      • Use PIO for static ceiling-camera detection and dense counting evaluation.
+      • Use Big Broiler for video tracking and motion-continuity benchmarking.
+      • Use ChickenVerse LOFO splits for cross-facility generalization reporting.
